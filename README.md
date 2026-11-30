@@ -9,6 +9,7 @@ import path and release tags.
 | `docparse` | Repository root | `go get github.com/ww028/docparse@v0.1.0` |
 | `pageparse` | [`pageparse/`](pageparse/) | `go get github.com/ww028/docparse/pageparse@v0.1.0` |
 | `retrieval-eval` | [`retrieval-eval/`](retrieval-eval/) | `go get github.com/ww028/docparse/retrieval-eval@v0.1.0` |
+| `jsonl-event-store` | [`jsonl-event-store/`](jsonl-event-store/) | Source preview; independent Go module |
 | `@ww028/browser-error-reporter` | [`packages/browser-error-reporter/`](packages/browser-error-reporter/) | Source preview; npm workspace |
 | `@ww028/wx-chunked-transport` | [`packages/wx-chunked-transport/`](packages/wx-chunked-transport/) | Source preview; npm workspace |
 
