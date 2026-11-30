@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        module: [".", pageparse, retrieval-eval, jsonl-event-store, assetstore, jobstate, snapshot-share]
+        module: [".", pageparse, retrieval-eval, text-retrieval, jsonl-event-store, assetstore, jobstate, snapshot-share]
     defaults:
       run:
         working-directory: ${{ matrix.module }}
