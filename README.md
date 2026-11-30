@@ -16,10 +16,30 @@ import path and release tags.
 | `snapshot-share` | [`snapshot-share/`](snapshot-share/) | `go get github.com/ww028/docparse/snapshot-share@v0.1.0` |
 | `@ww028/browser-error-reporter` | [`packages/browser-error-reporter/`](packages/browser-error-reporter/) | Source preview; npm workspace |
 | `@ww028/wx-chunked-transport` | [`packages/wx-chunked-transport/`](packages/wx-chunked-transport/) | Source preview; npm workspace |
+| `@allen-wei/model-hub-core` | [`packages/core/`](packages/core/) | [npm](https://www.npmjs.com/package/@allen-wei/model-hub-core) |
+| `@allen-wei/model-hub-react` | [`packages/react/`](packages/react/) | [npm](https://www.npmjs.com/package/@allen-wei/model-hub-react) |
+| `@allen-wei/model-hub-ui` | [`packages/ui/`](packages/ui/) | [npm](https://www.npmjs.com/package/@allen-wei/model-hub-ui) |
 
 Subdirectory Go releases use tags such as `pageparse/v0.1.0` and
 `retrieval-eval/v0.1.0`. npm packages build and version independently.
 Every module can be tested from its own directory.
+
+## ModelHub chat libraries
+
+`core` provides streaming chat and session state without a UI framework.
+`react` adds hooks and IndexedDB persistence; `ui` adds chat components,
+Markdown rendering, and themes. Applications can use only the layers they need.
+See each package README for its API and integration details.
+
+Use Node.js 24 to build and test from this repository:
+
+```sh
+npm ci --registry=https://registry.npmjs.org/
+npm test
+```
+
+`npm run build:chat` builds the three chat libraries in dependency order.
+The npm links point to published releases, which may lag the source here.
 
 ## Document extraction (`docparse`)
 

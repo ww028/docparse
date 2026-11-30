@@ -1,8 +1,11 @@
 {
   "name": "ww028-reusable-packages",
   "private": true,
-  "workspaces": ["packages/*"],
+  "workspaces": [
+    "packages/*"
+  ],
   "scripts": {
-    "test": "npm test --workspaces"
+    "build:chat": "npm run build -w packages/core -w packages/react -w packages/ui",
+    "test": "npm run build:chat && npm test --workspaces"
   }
 }
