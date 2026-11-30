@@ -1,0 +1,59 @@
+{
+  "name": "@allen-wei/model-hub-react",
+  "version": "0.2.0",
+  "description": "ModelHub React 适配层：headless hooks（useChat / useChatStore）与浏览器 IndexedDB 会话持久化，消费 @allen-wei/model-hub-core。",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "keywords": [
+    "llm",
+    "chat",
+    "react",
+    "hooks",
+    "model-hub"
+  ],
+  "license": "MIT",
+  "peerDependencies": {
+    "react": ">=18"
+  },
+  "dependencies": {
+    "@allen-wei/model-hub-core": "^0.2.0"
+  },
+  "devDependencies": {
+    "@testing-library/react": "^16.3.0",
+    "@types/react": "^19",
+    "jsdom": "^25.0.1",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4",
+    "typescript": "~5.9",
+    "vitest": "^5.0.5"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ww028/docparse.git",
+    "directory": "packages/react"
+  },
+  "bugs": {
+    "url": "https://github.com/ww028/docparse/issues"
+  },
+  "homepage": "https://github.com/ww028/docparse/tree/main/packages/react#readme"
+}
