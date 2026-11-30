@@ -1,0 +1,206 @@
+.root {
+  position: relative;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 34px;
+  border: 1px solid var(--mh-color-border);
+  background: var(--mh-color-card);
+  border-radius: 8px;
+  padding: 0 11px;
+  font-size: 13px;
+  font-weight: 500;
+  font-family: inherit;
+  color: var(--mh-color-text);
+  cursor: pointer;
+  transition: background-color var(--mh-transition), border-color var(--mh-transition);
+}
+.button:hover:not(:disabled) {
+  background: var(--mh-color-surface-hover);
+  border-color: var(--mh-color-border-strong);
+}
+.button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+.buttonLabel {
+  max-width: 180px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.chevron {
+  color: var(--mh-color-text-secondary);
+  transition: transform 0.15s;
+}
+.chevronOpen {
+  color: var(--mh-color-text-secondary);
+  transform: rotate(180deg);
+  transition: transform 0.15s;
+}
+
+.hidden {
+  display: none;
+}
+
+/* 上弹下拉（bottom-full） */
+.dropdown {
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  z-index: 30;
+  margin-bottom: 6px;
+  min-width: 216px;
+  border-radius: 10px;
+  border: 1px solid var(--mh-color-border);
+  background: var(--mh-color-card);
+  padding: 4px;
+  box-shadow: var(--mh-shadow-lg);
+}
+.item {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border: none;
+  background: transparent;
+  border-radius: 7px;
+  padding: 8px 10px;
+  text-align: left;
+  font-size: 13px;
+  font-family: inherit;
+  color: var(--mh-color-text);
+  cursor: pointer;
+}
+.item:hover {
+  background: var(--mh-color-hover-strong);
+}
+.itemActive {
+  background: var(--mh-color-accent-soft);
+  color: var(--mh-color-accent);
+  font-weight: 550;
+}
+/* 未配置 key / 未开放对话：置灰且不响应点击，但浮层仍可查看能力说明 */
+.itemDisabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+.itemDisabled:hover {
+  background: transparent;
+}
+.itemLabel {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.badge {
+  flex-shrink: 0;
+  border-radius: 9999px;
+  background: var(--mh-color-surface);
+  padding: 2px 8px;
+  font-size: 11px;
+  color: var(--mh-color-text-secondary);
+}
+.popoverHint {
+  margin-top: 10px;
+  border-radius: var(--mh-radius-sm);
+  background: var(--mh-color-surface);
+  padding: 6px 8px;
+  font-size: var(--mh-font-size-sm);
+  line-height: 1.5;
+  color: var(--mh-color-text-secondary);
+}
+.check {
+  color: var(--mh-color-accent);
+}
+
+/* 模型能力浮层：fixed 定位，坐标由 compute_tip_position 视口感知计算（与 client 一致） */
+.tipPanel {
+  position: fixed;
+  z-index: 50;
+  width: 288px;
+  border-radius: 12px;
+  border: 1px solid var(--mh-color-border);
+  background: var(--mh-color-card);
+  padding: 12px;
+  box-shadow: var(--mh-shadow-lg);
+}
+.popoverHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.popoverTitle {
+  font-size: 14px;
+  font-weight: 600;
+}
+.provider {
+  flex-shrink: 0;
+  border-radius: 9999px;
+  background: var(--mh-color-surface);
+  padding: 2px 8px;
+  font-size: var(--mh-font-size-sm);
+  color: var(--mh-color-text-secondary);
+}
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+.tag {
+  border-radius: 9999px;
+  background: var(--mh-color-surface-hover);
+  padding: 2px 8px;
+  font-size: var(--mh-font-size-sm);
+  color: var(--mh-color-accent);
+}
+.points {
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.point {
+  display: flex;
+  gap: 6px;
+  font-size: var(--mh-font-size-sm);
+  line-height: 1.5;
+  color: var(--mh-color-text-secondary);
+}
+.pointDot {
+  flex-shrink: 0;
+  margin-top: 0.25em;
+  color: var(--mh-color-accent);
+}
+.modelId {
+  margin-top: 12px;
+  border-top: 1px solid var(--mh-color-border);
+  padding-top: 8px;
+  font-family: var(--mh-font-mono);
+  font-size: 11px;
+  color: var(--mh-color-text-secondary);
+  word-break: break-all;
+}
+
+/* 窄屏输入区空间紧张：模型名过长会把整行挤爆并压到左侧图标上，收窄按钮、标签省略。 */
+@media (max-width: 767px) {
+  .button {
+    max-width: 132px;
+    padding: 0 9px;
+    font-size: 12.5px;
+    gap: 5px;
+  }
+  .buttonLabel {
+    max-width: 84px;
+  }
+}

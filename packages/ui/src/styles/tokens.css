@@ -1,0 +1,114 @@
+/* ModelHub Design Tokens —— 全局 CSS 变量，使用方可通过覆盖 :root 下的变量自定义主题。
+   设计基准：浅色专业系（白卡片 + 发丝边框 + 克制阴影 + 单一深蓝强调色），
+   参考 DESIGN.md 规范：层次靠「画布 → 卡片」的表面落差与 hairline 表达，阴影只做轻提亮；
+   强调色仅用于主按钮 / 聚焦环 / 链接，不做装饰性铺色。
+   精修：画布更净、边框更浅、阴影三层弥散、圆角 12 统一、聚焦环双层，色系不变。 */
+/* 统一盒模型：包组件按 border-box 设计；消费端无 preflight（如无 Tailwind）时仍需一致。
+   已有 preflight 的消费端重复设置幂等，无副作用。 */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  color-scheme: light;
+  --mh-color-bg: #fafbfc;
+  --mh-color-card: #ffffff;
+  --mh-color-surface: #f4f6f8;
+  --mh-color-surface-hover: #eef1f5;
+  --mh-color-hover: rgba(224, 238, 245, 0.5);
+  --mh-color-hover-strong: rgba(224, 238, 245, 0.6);
+  --mh-color-border: #e9ecf1;
+  --mh-color-border-strong: #d8e4ea;
+  --mh-color-text: #1c2733;
+  --mh-color-text-secondary: #647585;
+  --mh-color-accent: #246a91;
+  --mh-color-accent-hover: #1e5a7d;
+  --mh-color-accent-soft: rgba(36, 106, 145, 0.09);
+  --mh-color-accent-faint: rgba(36, 106, 145, 0.035);
+  --mh-color-accent-border: rgba(36, 106, 145, 0.4);
+  --mh-color-accent-track: rgba(36, 106, 145, 0.22);
+  /* 主色（品牌/主按钮，对齐 client --primary） */
+  --mh-color-primary: #246a91;
+  --mh-color-primary-hover: #1e5a7d;
+  --mh-color-primary-foreground: #ffffff;
+  --mh-color-error: #b53e47;
+  --mh-color-error-soft: rgba(181, 62, 71, 0.08);
+  --mh-color-warn: #996429;
+  --mh-color-warn-soft: rgba(153, 100, 41, 0.14);
+  --mh-color-success: #35735a;
+  --mh-color-success-soft: rgba(53, 115, 90, 0.12);
+  --mh-font-sans: 'PingFang SC', 'Helvetica Neue', system-ui, sans-serif;
+  --mh-font-mono: 'SFMono-Regular', Menlo, Consolas, monospace;
+  --mh-radius: 0.5rem;
+  --mh-radius-sm: 0.375rem;
+  --mh-radius-lg: 0.75rem;
+  --mh-font-size: 15px;
+  --mh-font-size-sm: 12px;
+  /* 阴影：三层弥散（近实远虚），真实纵深感 */
+  --mh-shadow: 0 1px 2px rgba(16, 24, 40, 0.05), 0 4px 12px rgba(16, 24, 40, 0.04);
+  --mh-shadow-lg: 0 1px 3px rgba(16, 24, 40, 0.06), 0 12px 32px rgba(16, 24, 40, 0.08), 0 32px 64px rgba(16, 24, 40, 0.12);
+  /* 聚焦环：双层（近环清晰 + 远环弥散），键盘导航更明显 */
+  --mh-ring: 0 0 0 2px rgba(36, 106, 145, 0.15), 0 0 0 4px rgba(36, 106, 145, 0.06);
+  --mh-transition: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --mh-z-index: 1000;
+  /* 页面顶栏（半透明 + 毛玻璃） */
+  --mh-color-topbar: rgba(250, 251, 252, 0.86);
+  /* 会话列表侧边栏（对齐 client sidebar 色） */
+  --mh-color-sidebar: #f4f6f8;
+  --mh-color-sidebar-foreground: #1c2733;
+  /* 代码块（深色，与浅色正文形成阅读层级） */
+  --mh-color-code-bg: #0f172a;
+  --mh-color-code-toolbar: #1e293b;
+  --mh-color-code-text: #e2e8f0;
+  --mh-color-code-muted: #94a3b8;
+  --mh-color-code-border: rgba(148, 163, 184, 0.24);
+  /* 语法高亮 */
+  --mh-syntax-comment: #94a3b8;
+  --mh-syntax-punctuation: #cbd5e1;
+  --mh-syntax-keyword: #c4b5fd;
+  --mh-syntax-string: #86efac;
+  --mh-syntax-number: #fdba74;
+  --mh-syntax-function: #93c5fd;
+  --mh-syntax-variable: #f9a8d4;
+}
+
+/* 深色主题：由 html[data-theme='dark'] 显式切换；未设置时保持浅色。 */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --mh-color-bg: #0b1117;
+  --mh-color-card: #121b24;
+  --mh-color-surface: #17222c;
+  --mh-color-surface-hover: #1d2a36;
+  --mh-color-hover: rgba(148, 163, 184, 0.12);
+  --mh-color-hover-strong: rgba(148, 163, 184, 0.18);
+  --mh-color-border: #24323f;
+  --mh-color-border-strong: #33475a;
+  --mh-color-text: #e6edf3;
+  --mh-color-text-secondary: #94a6b8;
+  --mh-color-accent: #6cb6dc;
+  --mh-color-accent-hover: #8ac9e8;
+  --mh-color-accent-soft: rgba(108, 182, 220, 0.14);
+  --mh-color-accent-faint: rgba(108, 182, 220, 0.08);
+  --mh-color-accent-border: rgba(108, 182, 220, 0.5);
+  --mh-color-accent-track: rgba(108, 182, 220, 0.28);
+  --mh-color-primary: #2a7ea8;
+  --mh-color-primary-hover: #348fb8;
+  --mh-color-primary-foreground: #ffffff;
+  --mh-color-error: #f07a82;
+  --mh-color-error-soft: rgba(240, 122, 130, 0.14);
+  --mh-color-warn: #e0a458;
+  --mh-color-warn-soft: rgba(224, 164, 88, 0.16);
+  --mh-color-success: #6fbf95;
+  --mh-color-success-soft: rgba(111, 191, 149, 0.16);
+  --mh-shadow: 0 1px 2px rgba(0, 0, 0, 0.5), 0 4px 12px rgba(0, 0, 0, 0.35);
+  --mh-shadow-lg: 0 1px 3px rgba(0, 0, 0, 0.5), 0 12px 32px rgba(0, 0, 0, 0.45), 0 32px 64px rgba(0, 0, 0, 0.5);
+  --mh-ring: 0 0 0 2px rgba(108, 182, 220, 0.28), 0 0 0 4px rgba(108, 182, 220, 0.14);
+  --mh-color-topbar: rgba(11, 17, 23, 0.86);
+  --mh-color-sidebar: #0e161e;
+  --mh-color-sidebar-foreground: #e6edf3;
+  --mh-color-code-bg: #0d1520;
+  --mh-color-code-toolbar: #152130;
+  --mh-color-code-border: rgba(148, 163, 184, 0.18);
+}

@@ -1,0 +1,75 @@
+{
+  "name": "@allen-wei/model-hub-ui",
+  "version": "0.2.0",
+  "description": "ModelHub 开箱即用对话组件：ChatWidget（fullscreen / modal / sidebar 三种布局，受控+非受控开合）+ ChatPanel，CSS Modules + CSS 变量主题，内置 Markdown、代码高亮与公式渲染。",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./MarkdownContent": {
+      "types": "./dist/LazyMarkdownContent.d.ts",
+      "import": "./dist/LazyMarkdownContent.js"
+    },
+    "./styles/*": "./dist/styles/*"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && node ./scripts/copy-css.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "keywords": [
+    "llm",
+    "chat",
+    "react",
+    "widget",
+    "model-hub",
+    "css-modules"
+  ],
+  "license": "MIT",
+  "peerDependencies": {
+    "react": ">=18",
+    "react-dom": ">=18"
+  },
+  "dependencies": {
+    "@allen-wei/model-hub-core": "^0.2.0",
+    "@allen-wei/model-hub-react": "^0.2.0",
+    "katex": "^0.19.1",
+    "prismjs": "^1.30.0",
+    "react-markdown": "^10.1.0",
+    "rehype-katex": "^7.0.1",
+    "remark-gfm": "^4.0.1",
+    "remark-math": "^6.0.0"
+  },
+  "devDependencies": {
+    "@testing-library/react": "^16.3.0",
+    "@types/prismjs": "^1.26.6",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "jsdom": "^25.0.1",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4",
+    "typescript": "~5.9",
+    "vitest": "^5.0.5"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ww028/docparse.git",
+    "directory": "packages/ui"
+  },
+  "bugs": {
+    "url": "https://github.com/ww028/docparse/issues"
+  },
+  "homepage": "https://github.com/ww028/docparse/tree/main/packages/ui#readme"
+}

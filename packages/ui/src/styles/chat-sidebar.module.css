@@ -1,0 +1,453 @@
+.root {
+  display: contents;
+}
+
+/* ---------- 桌面端完整侧边栏 ---------- */
+.desktop {
+  --sidebar-gutter: 14px;
+  box-sizing: border-box;
+  display: none;
+  width: 264px;
+  flex-shrink: 0;
+  flex-direction: column;
+  border-right: 1px solid var(--mh-color-border);
+  background: var(--mh-color-sidebar);
+  padding: 16px var(--sidebar-gutter) 14px;
+}
+@media (min-width: 768px) {
+  .desktop { display: flex; }
+}
+
+/* logo 区：与下方列表共享 4px 内缩，保持左对齐基线 */
+.brand {
+  margin-bottom: 16px;
+  padding: 0 4px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.brandIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--mh-color-primary);
+  color: #fff;
+  flex-shrink: 0;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.12);
+}
+.brandImg {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+.brandName {
+  font-size: 17px;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+  color: var(--mh-color-text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 新对话按钮：卡片底 + 清晰边框，悬停转为强调色，是侧栏唯一主动作 */
+.newChat {
+  box-sizing: border-box;
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  height: 38px;
+  padding: 0 12px;
+  border: 1px solid var(--mh-color-border-strong);
+  border-radius: 9px;
+  background: var(--mh-color-card);
+  font-size: 13.5px;
+  font-weight: 550;
+  font-family: inherit;
+  color: var(--mh-color-text);
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
+  transition: background-color var(--mh-transition), border-color var(--mh-transition),
+    color var(--mh-transition), box-shadow var(--mh-transition);
+}
+.newChat svg {
+  color: var(--mh-color-accent);
+}
+.newChat:hover {
+  background: var(--mh-color-accent-soft);
+  border-color: var(--mh-color-accent-border);
+  color: var(--mh-color-accent);
+  box-shadow: none;
+}
+
+[data-brand='studio'] .brandIcon {
+  border-radius: 50%;
+  background: var(--mh-color-surface);
+  color: var(--mh-color-accent-hover);
+  box-shadow: none;
+}
+[data-brand='studio'] .newChat {
+  border-radius: var(--studio-pill);
+  border-color: var(--mh-color-accent-border);
+  background: transparent;
+  color: var(--mh-color-accent-hover);
+  box-shadow: none;
+}
+[data-brand='studio'] .newChat svg { color: inherit; }
+[data-brand='studio'] .newChat:hover { background: var(--mh-color-surface); }
+
+/* 会话列表标题 */
+.sectionTitle {
+  margin-top: 20px;
+  padding: 0 4px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--mh-color-text-secondary);
+}
+
+/* 会话搜索：窄侧栏内保持单行，不挤压列表高度 */
+.search {
+  box-sizing: border-box;
+  width: 100%;
+  height: 34px;
+  margin-top: 8px;
+  padding: 0 11px;
+  border: 1px solid var(--mh-color-border-strong);
+  border-radius: 8px;
+  background: var(--mh-color-card);
+  font-family: inherit;
+  font-size: 13px;
+  color: var(--mh-color-text);
+  transition: border-color var(--mh-transition), box-shadow var(--mh-transition);
+}
+.search::placeholder {
+  color: var(--mh-color-text-secondary);
+}
+.search:hover {
+  border-color: var(--mh-color-accent-border);
+}
+.search:focus-visible {
+  outline: none;
+  border-color: var(--mh-color-accent);
+  box-shadow: var(--mh-ring);
+}
+
+/* 会话列表 */
+.list {
+  box-sizing: border-box;
+  margin-top: 10px;
+  /* 仅滚动区域延伸到侧栏边缘，列表内容仍与搜索框对齐。 */
+  margin-inline-end: calc(-1 * var(--sidebar-gutter));
+  padding-inline-end: var(--sidebar-gutter);
+  min-height: 0;
+  flex: 1;
+  overflow-x: hidden;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--mh-color-accent-track) transparent;
+}
+@supports selector(::-webkit-scrollbar) {
+  .list {
+    scrollbar-width: auto;
+    scrollbar-color: auto;
+  }
+  .list::-webkit-scrollbar { width: 4px; }
+  .list::-webkit-scrollbar-track { background: transparent; }
+  .list::-webkit-scrollbar-thumb {
+    border-radius: 999px;
+    background: var(--mh-color-accent-track);
+  }
+}
+.listHint {
+  padding: 12px;
+  margin: 0;
+  font-size: 13px;
+  color: var(--mh-color-text-secondary);
+}
+
+/* 底部区域（账号入口）：贴在会话列表下方，窄屏抽屉同样复用。 */
+.footer {
+  box-sizing: border-box;
+  flex-shrink: 0;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--mh-color-border);
+}
+
+/* 会话行：紧凑 13px，悬停浅底、当前项强调色轻底 */
+.item {
+  box-sizing: border-box;
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 10px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 400;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  color: var(--mh-color-text-secondary);
+  transition: background-color var(--mh-transition), color var(--mh-transition);
+}
+.item:hover {
+  background: var(--mh-color-hover);
+  color: var(--mh-color-text);
+}
+.itemActive {
+  background: var(--mh-color-accent-soft);
+  color: var(--mh-color-accent);
+  font-weight: 550;
+}
+.itemIcon {
+  flex-shrink: 0;
+  opacity: 0.8;
+  transition: color var(--mh-transition), opacity var(--mh-transition);
+}
+.item:hover .itemIcon,
+.itemActive .itemIcon {
+  color: var(--mh-color-accent);
+  opacity: 1;
+}
+.itemTitle {
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 该会话正在生成：用左侧转圈替代气泡图标，尺寸与图标一致避免行高跳动 */
+.spinner {
+  box-sizing: border-box;
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--mh-color-accent-track);
+  border-top-color: var(--mh-color-accent);
+  border-radius: 50%;
+  animation: mhSidebarSpin 0.8s linear infinite;
+}
+@keyframes mhSidebarSpin {
+  to { transform: rotate(360deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .spinner { animation-duration: 2.4s; }
+}
+
+/* 未读圆点：固定在右侧；悬停让位给删除按钮，避免两个元素叠在一起 */
+.unreadDot {
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--mh-color-accent);
+  box-shadow: 0 0 0 2px var(--mh-color-sidebar);
+  transition: opacity 0.15s;
+}
+.item:hover .unreadDot {
+  opacity: 0;
+}
+
+/* 会话行容器：为行内操作菜单提供定位上下文 */
+.itemWrap {
+  position: relative;
+}
+
+/* 置顶 / 更多操作（client p-1=4px、rounded；悬停会话或已置顶时出现） */
+.action {
+  box-sizing: border-box;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  border-radius: 4px;
+  padding: 4px;
+  color: rgba(102, 119, 135, 0.6);
+  opacity: 0;
+  transition: opacity 0.15s;
+  cursor: pointer;
+}
+.item:hover .action,
+.action:focus-visible,
+.actionActive {
+  opacity: 1;
+}
+.action:hover {
+  background: var(--mh-color-card);
+  color: var(--mh-color-accent);
+}
+.actionActive {
+  color: var(--mh-color-accent);
+}
+
+/* 行内操作菜单：浮在会话行下方，点击外部关闭 */
+.itemMenu {
+  position: absolute;
+  top: calc(100% - 2px);
+  right: 8px;
+  z-index: 20;
+  display: flex;
+  min-width: 168px;
+  flex-direction: column;
+  gap: 2px;
+  padding: 4px;
+  border: 1px solid var(--mh-color-border);
+  border-radius: 8px;
+  background: var(--mh-color-card);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+}
+.menuItem {
+  box-sizing: border-box;
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 8px;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  font-family: inherit;
+  font-size: 13px;
+  text-align: left;
+  color: var(--mh-color-text);
+  cursor: pointer;
+}
+.menuItem:hover {
+  background: var(--mh-color-hover);
+  color: var(--mh-color-accent);
+}
+.menuDelete {
+  color: var(--mh-color-error);
+}
+.menuDelete:hover {
+  background: var(--mh-color-hover);
+  color: var(--mh-color-error);
+}
+
+/* 行内重命名：输入框占满标题区域，回车或失焦保存，Esc 取消 */
+.renameForm {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+}
+.renameInput {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  height: 24px;
+  padding: 0 6px;
+  border: 1px solid var(--mh-color-accent);
+  border-radius: 4px;
+  background: var(--mh-color-card);
+  font-family: inherit;
+  font-size: 13px;
+  color: var(--mh-color-text);
+}
+.renameInput:focus {
+  outline: none;
+}
+
+/* ---------- 窄屏顶栏 ---------- */
+.topbar {
+  box-sizing: border-box;
+  display: flex;
+  height: 52px;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 4px;
+  border-bottom: 1px solid var(--mh-color-border);
+  background: var(--mh-color-topbar);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  padding: 0 8px;
+}
+[data-brand='studio'] .topbar { height: var(--studio-header-height); }
+@media (min-width: 768px) {
+  .topbar { display: none; }
+}
+.topbarTitle {
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--mh-color-text);
+}
+.iconBtn {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border: none;
+  background: transparent;
+  border-radius: 8px;
+  color: var(--mh-color-text-secondary);
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+.iconBtn:hover {
+  background: var(--mh-color-hover);
+  color: var(--mh-color-accent);
+}
+
+/* ---------- 窄屏会话列表抽屉 ---------- */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: var(--mh-color-overlay, rgba(17, 27, 34, 0.42));
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+}
+.overlayPanel {
+  --sidebar-gutter: 14px;
+  box-sizing: border-box;
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 50;
+  display: flex;
+  width: 288px;
+  flex-direction: column;
+  border-right: 1px solid var(--mh-color-border);
+  background: var(--mh-color-sidebar);
+  padding: 16px var(--sidebar-gutter);
+  box-shadow: var(--mh-shadow-lg);
+}
+.overlayPanel:focus {
+  outline: none;
+}
+@media (min-width: 768px) {
+  .overlay { display: none; }
+  .overlayPanel { display: none; }
+}
+
+/* 窄屏抽屉底部安全区避让（client pb-[calc(env(safe-area-inset-bottom)+1.25rem=20px)]） */
+@media (max-width: 767px) {
+  .overlayPanel {
+    padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 20px);
+  }
+}
