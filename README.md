@@ -12,6 +12,7 @@ import path and release tags.
 | `jsonl-event-store` | [`jsonl-event-store/`](jsonl-event-store/) | Source preview; independent Go module |
 | `assetstore` | [`assetstore/`](assetstore/) | Source preview; local content-addressed storage |
 | `jobstate` | [`jobstate/`](jobstate/) | Source preview; task lifecycles and progress |
+| `snapshot-share` | [`snapshot-share/`](snapshot-share/) | Source preview; immutable expiring JSON shares |
 | `@ww028/browser-error-reporter` | [`packages/browser-error-reporter/`](packages/browser-error-reporter/) | Source preview; npm workspace |
 | `@ww028/wx-chunked-transport` | [`packages/wx-chunked-transport/`](packages/wx-chunked-transport/) | Source preview; npm workspace |
 
