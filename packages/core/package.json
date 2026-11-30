@@ -1,0 +1,51 @@
+{
+  "name": "@allen-wei/model-hub-core",
+  "version": "0.2.0",
+  "description": "ModelHub 对话核心（框架无关）：多模型流式调用、限流自动切换、上下文管理、任务检测、会话状态机。不含 UI，key 由调用方注入。",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "keywords": [
+    "llm",
+    "chat",
+    "openai-compatible",
+    "model-hub",
+    "streaming"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "openai": "^7.45.1"
+  },
+  "devDependencies": {
+    "typescript": "~5.9",
+    "vitest": "^5.0.5"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ww028/docparse.git",
+    "directory": "packages/core"
+  },
+  "bugs": {
+    "url": "https://github.com/ww028/docparse/issues"
+  },
+  "homepage": "https://github.com/ww028/docparse/tree/main/packages/core#readme"
+}
