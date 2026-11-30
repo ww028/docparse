@@ -1,0 +1,21 @@
+{
+  "name": "@ww028/browser-error-reporter",
+  "version": "0.1.0",
+  "description": "A browser error collector with a caller-provided sender",
+  "type": "module",
+  "license": "MIT",
+  "files": ["dist", "README.md", "LICENSE"],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "publishConfig": { "access": "public" },
+  "scripts": {
+    "build": "tsc index.ts --strict --declaration --target es2022 --module nodenext --outDir dist",
+    "test": "npm run build && node --test test.mjs",
+    "prepack": "npm run build"
+  },
+  "devDependencies": { "typescript": "5.9.3" }
+}

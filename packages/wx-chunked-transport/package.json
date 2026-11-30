@@ -1,0 +1,10 @@
+{
+  "name": "@ww028/wx-chunked-transport",
+  "version": "0.1.0",
+  "description": "Chunked wx.request transport with incremental UTF-8 decoding",
+  "license": "MIT",
+  "main": "index.cjs",
+  "files": ["index.cjs", "README.md", "LICENSE"],
+  "publishConfig": { "access": "public" },
+  "scripts": { "test": "node --test test.cjs" }
+}

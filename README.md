@@ -1,4 +1,22 @@
-# docparse
+# docparse and reusable packages
+
+This repository hosts small libraries that can be used independently.
+The original Go package stays at the repository root and keeps its existing
+import path and release tags.
+
+| Module | Location | Distribution |
+| --- | --- | --- |
+| `docparse` | Repository root | `go get github.com/ww028/docparse@v0.1.0` |
+| `pageparse` | [`pageparse/`](pageparse/) | `go get github.com/ww028/docparse/pageparse@v0.1.0` |
+| `retrieval-eval` | [`retrieval-eval/`](retrieval-eval/) | `go get github.com/ww028/docparse/retrieval-eval@v0.1.0` |
+| `@ww028/browser-error-reporter` | [`packages/browser-error-reporter/`](packages/browser-error-reporter/) | Source preview; npm workspace |
+| `@ww028/wx-chunked-transport` | [`packages/wx-chunked-transport/`](packages/wx-chunked-transport/) | Source preview; npm workspace |
+
+Subdirectory Go releases use tags such as `pageparse/v0.1.0` and
+`retrieval-eval/v0.1.0`. npm packages build and version independently.
+Every module can be tested from its own directory.
+
+## Document extraction (`docparse`)
 
 独立 Go 模块，将 TXT、Markdown、DOCX 或 XLSX 转成按原文顺序排列的文本块及来源位置。仅依赖 Go 标准库和 `golang.org/x/text`，不需要运行 ModelHub、安装 Office 或配置模型。
 
